@@ -1,0 +1,29 @@
+{
+  "name": "defi-strategist-pro-v2",
+  "version": "2.0.0",
+  "description": "Modular Onchain AI Skill Suite - Uniswap V3 + Aave V3 on X Layer Mainnet",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "docx": "^9.6.1",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.7.1",
+    "express": "^4.18.2"
+  },
+  "keywords": [
+    "defi",
+    "uniswap",
+    "aave",
+    "x-layer",
+    "mcp",
+    "agent"
+  ],
+  "author": "Build X Hackathon",
+  "license": "MIT"
+}

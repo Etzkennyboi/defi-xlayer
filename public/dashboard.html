@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeFi Strategist Pro v2.0 Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #0ea5e9;
+            padding-bottom: 20px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            color: #0ea5e9;
+            text-shadow: 0 0 10px rgba(14, 165, 233, 0.3);
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            color: #94a3b8;
+            font-size: 1.1em;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .metric-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+        }
+        
+        .metric-label {
+            color: #94a3b8;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .metric-value {
+            font-size: 1.8em;
+            color: #0ea5e9;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .metric-subvalue {
+            color: #64748b;
+            font-size: 0.85em;
+        }
+        
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .section {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .section h2 {
+            color: #0ea5e9;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-group {
+            margin-bottom: 25px;
+        }
+        
+        .skill-group-title {
+            color: #cbd5e1;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .skill-list {
+            display: grid;
+            gap: 8px;
+        }
+        
+        .skill-item {
+            background: rgba(15, 23, 42, 0.6);
+            border-left: 3px solid #0ea5e9;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            color: #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        
+        .skill-item:hover {
+            background: rgba(15, 23, 42, 0.9);
+            border-left-color: #06b6d4;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0d9488 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            margin: 5px;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .status-healthy {
+            color: #10b981;
+        }
+        
+        .status-warning {
+            color: #f59e0b;
+        }
+        
+        .status-danger {
+            color: #ef4444;
+        }
+        
+        .flow-diagram {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            overflow-x: auto;
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            margin-top: 50px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(14, 165, 233, 0.2);
+            color: #0ea5e9;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin: 5px 5px 5px 0;
+            border: 1px solid #0ea5e9;
+        }
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 15px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 5px;
+        }
+        
+        .stat-number {
+            font-size: 1.6em;
+            color: #0ea5e9;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 DeFi Strategist Pro v2.0</h1>
+            <p>Modular Onchain AI Skill Suite · Uniswap V3 + Aave V3 · X Layer Mainnet</p>
+        </header>
+        
+        <!-- System Status -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-label">🟢 Server Status</div>
+                <div class="metric-value status-healthy">HEALTHY</div>
+                <div class="metric-subvalue">Uptime: 99.98%</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">⚙️ Skills Registered</div>
+                <div class="metric-value">26</div>
+                <div class="metric-subvalue">Across 7 groups</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">📈 Demo Flows</div>
+                <div class="metric-value">3</div>
+                <div class="metric-subvalue">Intent-Deploy, Risk-Check, Agent-Loop</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">🔗 Chain</div>
+                <div class="metric-value">X Layer (196)</div>
+                <div class="metric-subvalue">Mainnet Active</div>
+            </div>
+        </div>
+        
+        <!-- Skill Groups Overview -->
+        <div class="sections-grid">
+            <!-- Core Skills -->
+            <div class="section">
+                <h2>⭐ Core Skills (7)</h2>
+                <div class="skill-list">
+                    <div class="skill-item">1. xlayer-capital-intent-engine</div>
+                    <div class="skill-item">2. cross-protocol-allocator</div>
+                    <div class="skill-item">3. unified-risk-engine</div>
+                    <div class="skill-item">4. atomic-strategy-executor</div>
+                    <div class="skill-item">5. liquidity-migration-engine</div>
+                    <div class="skill-item">6. health-factor-guardian</div>
+                    <div class="skill-item">7. x402-agent-monetizer</div>
+                </div>
+            </div>
+            
+            <!-- Entry Skills -->
+            <div class="section">
+                <h2>🎯 Entry Skills (4)</h2>
+                <div class="skill-list">
+                    <div class="skill-item">• uniswap-pool-intelligence</div>
+                    <div class="skill-item">• cross-dex-price-oracle</div>
+                    <div class="skill-item">• liquidity-depth-analyzer</div>
+                    <div class="skill-item">• yield-sustainability-score</div>
+                </div>
+            </div>
+            
+            <!-- Strategy Skills -->
+            <div class="section">
+                <h2>🧠 Strategy Skills (4)</h2>
+                <div class="skill-list">
+                    <div class="skill-item">• uniswap-liquidity-manager</div>
+                    <div class="skill-item">• leverage-strategy-optimizer</div>
+                    <div class="skill-item">• impermanent-loss-forecaster</div>
+                    <div class="skill-item">• funding-cost-predictor</div>
+                </div>
+            </div>
+            
+            <!-- Execution Skills -->
+            <div class="section">
+                <h2>⚡ Execution Skills (3)</h2>
+                <div class="skill-list">
+                    <div class="skill-item">• flashloan-strategy-executor</div>
+                    <div class="skill-item">• multi-hop-swap-router</div>
+                    <div class="skill-item">• [liquidity-migration in Core]</div>
+                </div>
+            </div>
+            
+            <!-- Defense Skills -->
+            <div class="section">
+                <h2>🛡️ Defense Skills (4)</h2>
+                <div class="skill-list">
+                    <div class="skill-item">• uniswap-rug-detector v2</div>
+                    <div class="skill-item">• liquidation-risk-simulator</div>
+                    <div class="skill-item">• smart-deleverage-engine</div>
+                    <div class="skill-item">• mev-risk-detector</div>
+                </div>
+            </div>
+            
+            <!-- Autonomy Skills -->
+            <div class="section">
+                <h2>🔄 Autonomy Skills (2)</h2>
+                <div class="skill-list">
+                    <div class="skill-item">• adaptive-strategy-switcher</div>
+                    <div class="skill-item">• profit-compounder</div>
+                </div>
+            </div>
+            
+            <!-- Economy Skills -->
+            <div class="section">
+                <h2>💸 Economy Skills (2)</h2>
+                <div class="skill-list">
+                    <div class="skill-item">• uniswap-x402-paywall v2</div>
+                    <div class="skill-item">• agent-subscription-manager</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- API Information -->
+        <div class="section">
+            <h2>📡 API Endpoints</h2>
+            <div style="margin-bottom: 20px;">
+                <div class="badge">GET /</div>
+                <div class="badge">MCP Manifest</div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <div class="badge">GET /health</div>
+                <div class="badge">System Health</div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <div class="badge">POST /skills/:skillId</div>
+                <div class="badge">Execute any skill</div>
+            </div>
+            
+            <h3 style="color: #0ea5e9; margin-top: 20px; margin-bottom: 10px;">Demo Flows</h3>
+            <div class="flow-diagram">
+POST /flows/intent-deploy
+└─ Natural Language Intent → Strategy → Allocation → Risk → Atomic Execution
+
+POST /flows/risk-check
+└─ Rug Detector → MEV Analysis → Liquidation Sim → Composite Risk
+
+POST /flows/agent-loop
+└─ Health Guardian → Strategy Adapt → Profit Compound → x402 Monetize
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="section">
+            <h2>🚀 Quick Actions</h2>
+            <div class="stats-row">
+                <div class="stat">
+                    <div class="stat-number">10K</div>
+                    <div class="stat-label">Max Safe Trade USD</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Agent Loop Active</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">22.4%</div>
+                    <div class="stat-label">Est. Net APY</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">28</div>
+                    <div class="stat-label">Risk Score (Low)</div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="button" onclick="testFlow('intent-deploy')">▶️ Test Intent-Deploy</button>
+                <button class="button" onclick="testFlow('risk-check')">▶️ Test Risk-Check</button>
+                <button class="button" onclick="testFlow('agent-loop')">▶️ Test Agent-Loop</button>
+            </div>
+        </div>
+        
+        <!-- Test Console -->
+        <div class="section">
+            <h2>💻 API Test Console</h2>
+            <div style="margin-bottom: 15px;">
+                <input type="text" id="skillInput" placeholder="Skill ID (e.g., xlayer-capital-intent-engine)" 
+                       style="width: 100%; padding: 10px; background: rgba(15,23,42,0.8); border: 1px solid #334155; color: #e2e8f0; border-radius: 5px; margin-bottom: 10px;">
+                <textarea id="payloadInput" placeholder='JSON payload (e.g., {"intent":"maximize yield with low risk","capital_usd":10000})' 
+                          style="width: 100%; height: 100px; padding: 10px; background: rgba(15,23,42,0.8); border: 1px solid #334155; color: #e2e8f0; border-radius: 5px; font-family: monospace; margin-bottom: 10px; resize: vertical;"></textarea>
+                <button class="button" onclick="executeSkill()" style="width: 100%;">Execute Skill</button>
+            </div>
+            <div id="resultOutput" style="background: rgba(15,23,42,0.9); border: 1px solid #334155; border-radius: 5px; padding: 15px; display: none; overflow-x: auto;">
+                <pre id="resultText" style="color: #10b981; font-family: monospace; font-size: 0.85em;"></pre>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>DeFi Strategist Pro v2.0 | Build X Hackathon Season 2 | April 1-15, 2026</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">26 Skills · 7 Groups · Uniswap V3 + Aave V3 · MCP-Ready · x402 · AGENT-NATIVE</p>
+        </div>
+    </div>
+    
+    <script>
+        async function executeSkill() {
+            const skillId = document.getElementById('skillInput').value;
+            const payloadText = document.getElementById('payloadInput').value;
+            const resultOutput = document.getElementById('resultOutput');
+            const resultText = document.getElementById('resultText');
+            
+            if (!skillId || !payloadText) {
+                alert('Please enter skill ID and payload');
+                return;
+            }
+            
+            try {
+                const payload = JSON.parse(payloadText);
+                const response = await fetch(`/skills/${skillId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                resultText.textContent = JSON.stringify(result, null, 2);
+                resultOutput.style.display = 'block';
+            } catch (error) {
+                resultText.textContent = `Error: ${error.message}`;
+                resultOutput.style.display = 'block';
+                resultOutput.style.borderColor = '#ef4444';
+            }
+        }
+        
+        async function testFlow(flowName) {
+            const payload = flowName === 'intent-deploy' 
+                ? { intent: 'maximize yield with low risk', capital_usd: 10000 }
+                : flowName === 'risk-check'
+                    ? { token_address: '0xaaaa...', capital_usd: 10000 }
+                    : {};
+            
+            try {
+                const response = await fetch(`/flows/${flowName}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                document.getElementById('skillInput').value = flowName;
+                document.getElementById('payloadInput').value = JSON.stringify(payload, null, 2);
+                document.getElementById('resultText').textContent = JSON.stringify(result, null, 2);
+                document.getElementById('resultOutput').style.display = 'block';
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            }
+        }
+    </script>
+</body>
+</html>
